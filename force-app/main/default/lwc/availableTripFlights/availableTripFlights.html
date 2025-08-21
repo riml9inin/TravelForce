@@ -1,0 +1,33 @@
+<!-- Available Trip Flights -->
+<template>
+    <lightning-card title="Flight selection" icon-name="custom:custom63">
+        <div class="slds-m-around_medium">
+            <template if:true={flights.length}>
+                <lightning-combobox name="selectFlight" label="Select flight" class="slds-p-bottom_medium"
+                                    placeholder="Select flight"
+                                    value={selectedFlightId} validity=""
+                                    options={flightOptions}
+                                    onchange={handleFlightChange}>
+                </lightning-combobox>
+            </template>
+
+            <div class="slds-m-top_medium">
+                <template lwc:if={error}>
+                    <div class="slds-text-color_error">{error}</div>
+                </template>
+                <template lwc:elseif={noFlightsMessage}>
+                    <p>{noFlightsMessage}</p>
+                </template>
+                <template lwc:else>
+                    <lightning-button label="Update Trip"
+                                      onclick={handleSave}>
+                    </lightning-button>
+                </template>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading flights..." size="medium"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>
